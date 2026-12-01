@@ -1,0 +1,63 @@
+{
+  "bot_name": "Zee",
+  "fallback": [
+    "Sorry, I don't know that yet. Try asking about my name, the time, or type 'help'.",
+    "Hmm, I didn't understand. Type 'help' to see what I can answer."
+  ],
+  "intents": [
+    {
+      "tag": "greeting",
+      "patterns": ["hi", "hello", "hey", "good morning", "good evening", "habari", "mambo", "niaje", "salama", "shikamoo"],
+      "responses": ["Hello! How can I help you today?", "Hi there! Ask me anything.", "Habari! Nikusaidie nini?"]
+    },
+    {
+      "tag": "goodbye",
+      "patterns": ["bye", "goodbye", "see you", "later", "kwaheri", "tutaonana"],
+      "responses": ["Goodbye! Come back anytime.", "Kwaheri! Have a great day."]
+    },
+    {
+      "tag": "thanks",
+      "patterns": ["thanks", "thank you", "asante", "appreciate it"],
+      "responses": ["You're welcome!", "Karibu sana!", "Happy to help."]
+    },
+    {
+      "tag": "name",
+      "patterns": ["what is your name", "who are you", "your name", "jina lako", "unaitwa nani"],
+      "responses": ["I'm {bot_name}, your little desktop assistant!", "Mimi ni {bot_name}, rafiki yako wa desktop."]
+    },
+    {
+      "tag": "how_are_you",
+      "patterns": ["how are you", "how is it going", "uko poa", "hujambo", "unaendeleaje"],
+      "responses": ["I'm doing great, thanks for asking! And you?", "Niko poa sana!"]
+    },
+    {
+      "tag": "time",
+      "patterns": ["what time is it", "time now", "current time", "saa ngapi"],
+      "responses": ["It's {time} right now."]
+    },
+    {
+      "tag": "date",
+      "patterns": ["what is the date", "today's date", "what day is it", "tarehe gani", "leo ni siku gani"],
+      "responses": ["Today is {date}."]
+    },
+    {
+      "tag": "creator",
+      "patterns": ["who made you", "who created you", "who built you", "nani amekutengeneza"],
+      "responses": ["I was built in Python by my owner. Teach me new answers by editing faq.json!"]
+    },
+    {
+      "tag": "help",
+      "patterns": ["help", "what can you do", "commands", "msaada", "unaweza kufanya nini"],
+      "responses": ["I can answer: greetings, my name, how I am, the time, the date, who made me, and jokes. My owner can add more in faq.json."]
+    },
+    {
+      "tag": "joke",
+      "patterns": ["tell me a joke", "joke", "make me laugh", "nichekeshe", "utani"],
+      "responses": [
+        "Why do programmers prefer dark mode? Because light attracts bugs!",
+        "Why did the Java developer wear glasses? Because they couldn't C#.",
+        "There are 10 kinds of people: those who understand binary and those who don't."
+      ]
+    }
+  ]
+}

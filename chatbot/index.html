@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chatbot</title>
+<style>
+  :root {
+    --bg: #f3f4f1; --panel: #ffffff; --ink: #1d1f1c; --muted: #6b6f68;
+    --accent: #0f766e; --bot: #eef1ec; --line: #e2e5df;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #151715; --panel: #1e211e; --ink: #e9ece6; --muted: #9aa096;
+            --accent: #2bb3a3; --bot: #272b27; --line: #2f342f; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; height: 100dvh; display: grid; place-items: center;
+         background: var(--bg); color: var(--ink);
+         font: 16px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .chat { width: min(640px, 100%); height: min(760px, 100dvh); display: flex; flex-direction: column;
+          background: var(--panel); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+  header { display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-bottom: 1px solid var(--line); }
+  .avatar { width: 36px; height: 36px; border-radius: 50%; background: var(--accent); color: #fff;
+            display: grid; place-items: center; font-weight: 600; }
+  header h1 { font-size: 16px; margin: 0; }
+  header p { margin: 0; font-size: 13px; color: var(--muted); }
+  #log { flex: 1; overflow-y: auto; padding: 18px; display: flex; flex-direction: column; gap: 10px; }
+  .msg { max-width: 78%; padding: 9px 13px; border-radius: 14px; white-space: pre-wrap; word-wrap: break-word;
+         animation: in 160ms ease-out; }
+  .bot { align-self: flex-start; background: var(--bot); border-bottom-left-radius: 4px; }
+  .me  { align-self: flex-end; background: var(--accent); color: #fff; border-bottom-right-radius: 4px; }
+  .typing { color: var(--muted); font-style: italic; }
+  @keyframes in { from { opacity: 0; transform: translateY(4px); } }
+  @media (prefers-reduced-motion: reduce) { .msg { animation: none; } }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 18px 10px; }
+  .chips button { border: 1px solid var(--line); background: transparent; color: var(--ink);
+                  border-radius: 999px; padding: 5px 11px; font: inherit; font-size: 13px; cursor: pointer; }
+  .chips button:hover { border-color: var(--accent); }
+  form { display: flex; gap: 8px; padding: 12px; border-top: 1px solid var(--line); }
+  input { flex: 1; padding: 11px 14px; border-radius: 10px; border: 1px solid var(--line);
+          background: var(--bg); color: var(--ink); font: inherit; }
+  input:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+  form button { padding: 0 18px; border: 0; border-radius: 10px; background: var(--accent); color: #fff;
+                font: inherit; font-weight: 600; cursor: pointer; }
+  form button:active { transform: scale(0.97); }
+</style>
+</head>
+<body>
+  <main class="chat">
+    <header>
+      <div class="avatar" id="avatar">R</div>
+      <div><h1 id="botname">Chatbot</h1><p>Rule-based assistant · English &amp; Kiswahili</p></div>
+    </header>
+    <div id="log" aria-live="polite"></div>
+    <div class="chips">
+      <button type="button">Hello</button>
+      <button type="button">What is your name?</button>
+      <button type="button">What time is it?</button>
+      <button type="button">Tell me a joke</button>
+      <button type="button">Help</button>
+    </div>
+    <form id="form">
+      <input id="input" autocomplete="off" placeholder="Type a message…" aria-label="Message" autofocus>
+      <button>Send</button>
+    </form>
+  </main>
+<script>
+  const log = document.getElementById("log");
+  const input = document.getElementById("input");
+
+  function add(text, who) {
+    const div = document.createElement("div");
+    div.className = "msg " + who;
+    div.textContent = text;          // textContent = safe, no HTML injection
+    log.appendChild(div);
+    log.scrollTop = log.scrollHeight;
+    return div;
+  }
+
+  async function send(text) {
+    text = text.trim();
+    if (!text) return;
+    add(text, "me");
+    input.value = "";
+    const typing = add("typing…", "bot typing");
+    try {
+      const res = await fetch("/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: text }),
+      });
+      const data = await res.json();
+      await new Promise(r => setTimeout(r, 300));   // small pause feels more natural
+      typing.remove();
+      add(data.reply, "bot");
+    } catch {
+      typing.remove();
+      add("Can't reach the server. Is server.py running?", "bot");
+    }
+  }
+
+  document.getElementById("form").addEventListener("submit", e => { e.preventDefault(); send(input.value); });
+  document.querySelectorAll(".chips button").forEach(b => b.addEventListener("click", () => send(b.textContent)));
+
+  fetch("/name").then(r => r.json()).then(({ name }) => {
+    document.getElementById("botname").textContent = name;
+    document.getElementById("avatar").textContent = name[0];
+    document.title = name;
+    add(`Hi, I'm ${name}! Ask me something, or tap a suggestion below.`, "bot");
+  });
+</script>
+</body>
+</html>

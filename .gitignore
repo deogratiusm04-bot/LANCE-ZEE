@@ -1,0 +1,58 @@
+# ---------------------------------------------------------------
+# Secrets & API keys: never commit these
+# ---------------------------------------------------------------
+.env
+.env.*
+*.env
+!.env.example
+secrets.*
+*secret*
+*.secret
+api_key*
+apikey*
+*_api_key*
+*apikeys*
+credentials*
+*credentials*.json
+service-account*.json
+token.json
+tokens.json
+*.token
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+id_rsa*
+id_ed25519*
+config.local.*
+local_settings.*
+
+# ---------------------------------------------------------------
+# Personal data: your own settings and pictures stay on your PC
+# ---------------------------------------------------------------
+chatbot/settings.json
+chatbot/photos/
+chatbot/uploads/
+
+# ---------------------------------------------------------------
+# Python
+# ---------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# ---------------------------------------------------------------
+# Editors, tools & system files
+# ---------------------------------------------------------------
+.vscode/
+.idea/
+.claude/
+*.log
+Thumbs.db
+desktop.ini
+.DS_Store
